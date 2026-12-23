@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Forever With You — A private, cinematic romantic surprise crafted with love, memories, music, and heartfelt words.">
+  <meta property="og:title" content="Forever With You ❤️">
+  <meta property="og:description" content="Someone has created something special just for you.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0610">
+  <title>Forever With You ❤️</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Lightweight Google Fonts with graceful offline fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Pure CSS3 Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="welcome-locked">
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Floating Hearts & Glowing Particles Canvas -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Heart Explosion Celebration Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Heart Cursor (desktop fine pointers only) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="cursor-heart-svg">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  </div>
+  <div id="cursor-aura" class="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Subtle Scroll Progress Ribbon -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       CINEMATIC WELCOME SCREEN
+       ========================================================= -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Welcome screen">
+    <button type="button" id="welcome-music-btn" class="welcome-music-toggle glass-pill" aria-label="Toggle background music">
+      <svg class="icon-svg music-icon-off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+      <svg class="icon-svg music-icon-on hidden" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span id="welcome-music-label">Play Music</span>
+    </button>
+
+    <div class="welcome-content">
+      <div class="welcome-heart-emblem" aria-hidden="true">
+        <div class="emblem-glow"></div>
+        <div class="emblem-ring glass-panel">
+          <svg viewBox="0 0 24 24" class="heart-fill glow-heart">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="script-eyebrow welcome-stagger-1">A private little universe</p>
+      <h1 class="welcome-title welcome-stagger-2">Hey Beautiful <span class="pulse-emoji">❤️</span></h1>
+      <p class="welcome-subtitle welcome-stagger-3">
+        Someone has created something special just for you.
+      </p>
+
+      <div class="welcome-cta-wrap welcome-stagger-4">
+        <button type="button" id="open-surprise-btn" class="btn-romantic btn-lg">
+          <svg class="icon-svg icon-sparkle" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l1.9 5.8L20 10.7l-5.2 3.8 1.9 6L12 17l-4.7 3.5 1.9-6L4 10.7l6.1-1.9L12 3z"/>
+          </svg>
+          <span>Open Your Surprise</span>
+          <svg class="icon-svg heart-fill-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+        <p class="welcome-caption">Crafted with quiet devotion · Just for you</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN EXPERIENCE
+       ========================================================= -->
+  <div id="main-experience" class="main-experience" aria-hidden="true">
+    <!-- Floating Glass Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="nav-shell">
+        <a href="#hero" class="brand-link" aria-label="Forever With You home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+          <span class="brand-text">Forever With You</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#story">Our Story</a>
+          <a href="#reasons">20 Reasons</a>
+          <a href="#letter">Letter</a>
+          <a href="#gallery">Memories</a>
+          <a href="#music">Music</a>
+          <a href="#secret">Secret</a>
+          <a href="#question">Question</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="nav-music-btn" class="nav-music-pill glass-pill" aria-label="Play or pause music">
+            <span class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span id="nav-music-label" class="nav-music-text">Music</span>
+          </button>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn glass-pill" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg class="icon-svg menu-icon-open" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+            </svg>
+            <svg class="icon-svg menu-icon-close hidden" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav glass-panel" aria-label="Mobile navigation">
+        <a href="#story">Our Story</a>
+        <a href="#reasons">20 Reasons</a>
+        <a href="#letter">Love Letter</a>
+        <a href="#gallery">Memory Gallery</a>
+        <a href="#music">Music Player</a>
+        <a href="#secret">Secret Message</a>
+        <a href="#question">The Big Question</a>
+        <a href="#final">Ending Note</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section id="hero" class="hero-section">
+        <div class="container hero-inner">
+          <span class="hero-badge glass-pill reveal">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.9 5.8L20 10.7l-5.2 3.8 1.9 6L12 17l-4.7 3.5 1.9-6L4 10.7l6.1-1.9L12 3z"/>
+            </svg>
+            Dedicated to someone unforgettable
+          </span>
+          <h2 class="hero-heading reveal">
+            Forever With <span class="text-gradient italic-display">You</span>
+          </h2>
+          <p class="hero-description reveal">
+            Take your time wandering through every chapter below — our story, twenty little truths,
+            a wax-sealed letter, favorite memories, gentle music, and one honest question straight from the heart.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#story" class="btn-romantic">
+              <span>Begin Our Story</span>
+              <svg class="icon-svg heart-fill-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </a>
+            <a href="#letter" class="btn-ghost glass-pill">Read Your Letter</a>
+          </div>
+        </div>
+        <a href="#story" class="scroll-cue" aria-label="Scroll to our love story">
+          <span>Scroll</span>
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+      </section>
+
+      <!-- 3. INTERACTIVE LOVE STORY TIMELINE -->
+      <section id="story" class="section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="script-eyebrow">Chapter by Chapter</span>
+            <h2 class="section-title">Our Love Story</h2>
+            <div class="heading-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span></span>
+            </div>
+            <p class="section-subtitle">
+              Every small beginning, lingering laugh, and quiet evening that gently turned ordinary days into my favorite story.
+            </p>
+          </div>
+
+          <div id="timeline-wrapper" class="timeline-wrapper">
+            <div class="timeline-spine" aria-hidden="true">
+              <div id="timeline-progress" class="timeline-spine-fill"></div>
+            </div>
+            <div id="timeline-list" class="timeline-list">
+              <!-- Populated dynamically by js/interactions.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 20 REASONS WHY YOU ARE SPECIAL -->
+      <section id="reasons" class="section">
+        <div class="container container-wide">
+          <div class="section-heading reveal">
+            <span class="script-eyebrow">From the Heart</span>
+            <h2 class="section-title">20 Reasons You Are Special</h2>
+            <div class="heading-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span></span>
+            </div>
+            <p class="section-subtitle">
+              Tap each card to flip it open and discover a quiet truth I never want you to forget.
+            </p>
+          </div>
+
+          <div class="reasons-toolbar reveal">
+            <div id="reasons-filters" class="filter-pills" role="tablist" aria-label="Filter reasons by category">
+              <button type="button" class="filter-pill active" data-category="All" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-pill" data-category="Heart" role="tab" aria-selected="false">Heart</button>
+              <button type="button" class="filter-pill" data-category="Mind" role="tab" aria-selected="false">Mind</button>
+              <button type="button" class="filter-pill" data-category="Moments" role="tab" aria-selected="false">Moments</button>
+              <button type="button" class="filter-pill" data-category="Little Things" role="tab" aria-selected="false">Little Things</button>
+            </div>
+            <div class="reasons-meta">
+              <span id="reasons-counter" class="glass-pill counter-pill">0 / 20 revealed</span>
+              <button type="button" id="reasons-toggle-all" class="glass-pill action-chip">Reveal All</button>
+            </div>
+          </div>
+
+          <div id="reasons-grid" class="reasons-grid">
+            <!-- 20 3D Flip Cards rendered by js/interactions.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ANIMATED LOVE LETTER -->
+      <section id="letter" class="section">
+        <div class="container container-narrow">
+          <div class="section-heading reveal">
+            <span class="script-eyebrow">Sealed With Affection</span>
+            <h2 class="section-title">A Letter Just For You</h2>
+            <div class="heading-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span></span>
+            </div>
+            <p class="section-subtitle">
+              Click the glowing wax seal whenever you are ready. Every word was written slowly and sincerely for you.
+            </p>
+          </div>
+
+          <div class="letter-stage reveal">
+            <!-- Floating Hearts around letter -->
+            <div id="letter-hearts-layer" class="letter-hearts-layer" aria-hidden="true"></div>
+
+            <!-- Interactive 3D Envelope -->
+            <div id="envelope-wrapper" class="envelope-wrapper">
+              <button type="button" id="envelope-btn" class="envelope-3d" aria-label="Open love letter envelope">
+                <div class="envelope-glow" aria-hidden="true"></div>
+                <div class="envelope-body">
+                  <div class="envelope-inner-paper">
+                    <span class="mini-paper-line short"></span>
+                    <span class="mini-paper-line"></span>
+                    <span class="mini-paper-line"></span>
+                  </div>
+                  <div class="envelope-pocket-left"></div>
+                  <div class="envelope-pocket-right"></div>
+                  <div class="envelope-pocket-bottom"></div>
+                  <div class="envelope-flap"></div>
+                  <div class="wax-seal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                  </div>
+                </div>
+              </button>
+              <p class="envelope-caption">A Quiet Letter Under Midnight Lights</p>
+              <button type="button" id="open-envelope-cta" class="btn-romantic btn-sm">
+                Break Seal &amp; Read Letter
+              </button>
+            </div>
+
+            <!-- Revealed Letter Parchment -->
+            <article id="letter-card" class="letter-card hidden" aria-live="polite">
+              <div class="letter-aura" aria-hidden="true"></div>
+              <div class="letter-surface">
+                <div class="letter-top-row">
+                  <span class="letter-date">Written just for you</span>
+                  <span class="letter-heart-pulse" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </span>
+                </div>
+
+                <p class="letter-salutation">My Dearest,</p>
+                <div id="letter-typed-body" class="letter-body"></div>
+
+                <div id="letter-signoff" class="letter-signoff">
+                  <p class="letter-closing">With warmth, patience, and all my heart,</p>
+                  <p class="letter-signature">Always yours</p>
+                  <p class="letter-ps">P.S. Thank you for making ordinary moments feel a little like cinema.</p>
+                </div>
+
+                <div class="letter-controls">
+                  <button type="button" id="fold-letter-btn" class="glass-pill action-chip">
+                    Fold back into envelope
+                  </button>
+                  <button type="button" id="instant-letter-btn" class="glass-pill action-chip accent-text">
+                    Reveal full letter
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MEMORY GALLERY -->
+      <section id="gallery" class="section">
+        <div class="container container-wide">
+          <div class="section-heading reveal">
+            <span class="script-eyebrow">Captured in Light</span>
+            <h2 class="section-title">Our Memory Gallery</h2>
+            <div class="heading-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span></span>
+            </div>
+            <p class="section-subtitle">
+              Soft frames, twilight walks, and quiet scenes that feel like stills from our favorite film.
+            </p>
+          </div>
+
+          <div id="gallery-filters" class="filter-pills gallery-filters reveal" role="tablist" aria-label="Filter memories">
+            <button type="button" class="filter-pill active" data-category="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-category="Us" role="tab" aria-selected="false">Us</button>
+            <button type="button" class="filter-pill" data-category="Dates" role="tab" aria-selected="false">Dates</button>
+            <button type="button" class="filter-pill" data-category="Moments" role="tab" aria-selected="false">Moments</button>
+            <button type="button" class="filter-pill" data-category="Nights" role="tab" aria-selected="false">Nights</button>
+            <button type="button" class="filter-pill" data-category="Dreams" role="tab" aria-selected="false">Dreams</button>
+          </div>
+
+          <div id="gallery-grid" class="masonry-grid">
+            <!-- Masonry items rendered by js/gallery.js from assets/images/ -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ROMANTIC MUSIC EXPERIENCE -->
+      <section id="music" class="section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="script-eyebrow">Our Soundtrack</span>
+            <h2 class="section-title">The Music Experience</h2>
+            <div class="heading-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span></span>
+            </div>
+            <p class="section-subtitle">
+              Soft piano &amp; ambient chords prepared for slow evenings. Press play whenever you wish.
+            </p>
+          </div>
+
+          <div class="music-showcase glass-panel reveal">
+            <div class="music-vinyl-col">
+              <div class="vinyl-stage">
+                <div id="vinyl-glow" class="vinyl-glow" aria-hidden="true"></div>
+                <div id="vinyl-disc" class="vinyl-disc paused">
+                  <div class="vinyl-groove g1"></div>
+                  <div class="vinyl-groove g2"></div>
+                  <div class="vinyl-groove g3"></div>
+                  <div class="vinyl-label">
+                    <img id="music-cover" src="assets/images/memory-blossom-night.jpg" alt="Current track cover art">
+                    <span class="vinyl-spindle"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="music-now-info">
+                <span id="music-mood" class="glass-pill mini-tag">Tender Piano</span>
+                <h3 id="music-title" class="music-track-title">Midnight Rose Nocturne</h3>
+                <p id="music-artist" class="music-track-artist">Forever With You Sessions</p>
+              </div>
+            </div>
+
+            <div class="music-controls-col">
+              <div class="visualizer-frame">
+                <canvas id="visualizer-canvas" width="540" height="92" aria-label="Animated audio visualizer"></canvas>
+              </div>
+
+              <div class="progress-wrap">
+                <input type="range" id="music-seek" class="range-slider" min="0" max="100" step="0.1" value="0" aria-label="Seek audio position">
+                <div class="time-row">
+                  <span id="music-current-time">0:00</span>
+                  <span id="music-duration">0:32</span>
+                </div>
+                <p id="music-error" class="music-error hidden"></p>
+              </div>
+
+              <div class="transport-row">
+                <div class="transport-buttons">
+                  <button type="button" id="music-prev-btn" class="circle-btn glass-pill" aria-label="Previous track">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                  </button>
+                  <button type="button" id="music-play-btn" class="circle-btn play-main btn-romantic" aria-label="Play music">
+                    <svg class="icon-svg icon-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="icon-svg icon-pause hidden" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  </button>
+                  <button type="button" id="music-next-btn" class="circle-btn glass-pill" aria-label="Next track">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                  </button>
+                  <button type="button" id="music-loop-btn" class="circle-btn small glass-pill active" aria-label="Toggle loop" title="Loop current track">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                  </button>
+                </div>
+
+                <div class="volume-wrap">
+                  <button type="button" id="music-mute-btn" class="icon-plain-btn" aria-label="Mute or unmute volume">
+                    <svg class="icon-svg icon-vol-on" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <svg class="icon-svg icon-vol-off hidden" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                  </button>
+                  <input type="range" id="music-volume" class="range-slider vol-slider" min="0" max="1" step="0.01" value="0.65" aria-label="Music volume">
+                </div>
+              </div>
+
+              <div id="playlist-list" class="playlist-list" role="list" aria-label="Track playlist">
+                <!-- Playlist rendered by js/music.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PASSWORD-PROTECTED SECRET MESSAGE -->
+      <section id="secret" class="section">
+        <div class="container container-narrow">
+          <div class="section-heading reveal">
+            <span class="script-eyebrow">For Your Eyes Only</span>
+            <h2 class="section-title">The Secret Message</h2>
+            <div class="heading-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span></span>
+            </div>
+            <p class="section-subtitle">
+              Some words deserve a gentle lock and key. Enter the secret word to reveal what waits inside.
+            </p>
+          </div>
+
+          <div class="secret-vault glass-panel reveal">
+            <!-- Locked state -->
+            <div id="secret-locked-view" class="secret-view">
+              <div id="lock-orb" class="lock-orb" aria-hidden="true">
+                <div class="lock-glow"></div>
+                <svg class="lock-svg" viewBox="0 0 24 24">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                </svg>
+              </div>
+              <h3 class="secret-title">The Secret Promise</h3>
+              <p class="secret-hint">Hint: The first word of this website's title (<em>f _ _ _ _ _ _</em>).</p>
+
+              <form id="secret-form" class="secret-form" autocomplete="off">
+                <div class="input-icon-wrap">
+                  <svg class="icon-svg input-lead-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="8" cy="15" r="4"/><line x1="10.85" y1="12.15" x2="19" y2="4"/><line x1="18" y1="5" x2="20" y2="7"/><line x1="15" y1="8" x2="17" y2="10"/>
+                  </svg>
+                  <input type="password" id="secret-password-input" class="romantic-input has-icons" placeholder="Enter the secret word..." aria-label="Secret password">
+                  <button type="button" id="secret-toggle-pwd" class="input-trail-btn" aria-label="Show or hide password">
+                    <svg class="icon-svg eye-show" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="icon-svg eye-hide hidden" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  </button>
+                </div>
+                <p id="secret-error" class="form-error hidden" role="alert"></p>
+                <button type="submit" class="btn-romantic full-width">
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.87-1"/>
+                  </svg>
+                  <span>Unlock Secret Message</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Unlocked state -->
+            <div id="secret-unlocked-view" class="secret-view hidden" aria-live="polite">
+              <div class="unlock-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.87-1"/>
+                </svg>
+              </div>
+              <span class="mini-label">Unlocked with love</span>
+              <h3 class="secret-title">The Secret Promise</h3>
+              <div class="secret-revealed-box">
+                <p id="secret-message-text">
+                  If I could bottle a single feeling and keep it safe forever, it would be the quiet joy of knowing you.
+                  No matter how many seasons pass or how busy the world grows, I will always cheer for your happiness,
+                  protect your peace, and treasure the rare magic of who you are. Whenever a day feels heavy, remember
+                  someone crafted this entire starlit corner just to make you smile. ❤️
+                </p>
+              </div>
+              <button type="button" id="secret-relock-btn" class="glass-pill action-chip">Lock again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. THE BIG QUESTION -->
+      <section id="question" class="section question-section">
+        <div class="question-spotlight" aria-hidden="true"></div>
+        <div class="container container-narrow">
+          <div class="question-card glass-panel reveal">
+            <!-- Stage progress dots -->
+            <div id="question-dots" class="question-dots" aria-label="Proposal reveal progress">
+              <button type="button" class="q-dot active" data-step="1" aria-label="Step 1"></button>
+              <button type="button" class="q-dot" data-step="2" aria-label="Step 2"></button>
+              <button type="button" class="q-dot" data-step="3" aria-label="Step 3"></button>
+            </div>
+
+            <!-- Step 1 -->
+            <div id="q-step-1" class="q-stage active">
+              <span class="script-eyebrow">One Honest Question</span>
+              <h2 class="q-headline">Can I tell you something?</h2>
+              <button type="button" class="btn-romantic q-next-btn" data-next="2">
+                <span>Yes, tell me</span>
+              </button>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="q-step-2" class="q-stage">
+              <p class="q-echo">Can I tell you something?</p>
+              <h2 class="q-headline text-gradient">You make my ordinary days feel extraordinary.</h2>
+              <button type="button" class="btn-romantic q-next-btn" data-next="3">
+                <span>Keep reading...</span>
+              </button>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="q-step-3" class="q-stage">
+              <p class="q-echo">You make my ordinary days feel extraordinary.</p>
+              <h2 class="q-headline">Would you like to create some beautiful memories together?</h2>
+              <div class="q-buttons">
+                <button type="button" id="btn-yes" class="btn-romantic btn-choice">YES ❤️</button>
+                <button type="button" id="btn-think" class="btn-ghost glass-pill btn-choice">LET ME THINK 💕</button>
+              </div>
+              <p class="q-respect-note">
+                Both choices are genuinely respected — there is never any pressure here.
+              </p>
+            </div>
+
+            <!-- Response View -->
+            <div id="q-response-view" class="q-stage" aria-live="polite">
+              <div id="q-response-icon" class="response-heart-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+              <h2 id="q-response-title" class="q-headline"></h2>
+              <p id="q-response-body" class="q-response-body"></p>
+
+              <form id="q-note-form" class="q-note-form">
+                <textarea id="q-note-input" rows="3" maxlength="500" class="romantic-input" placeholder="Leave a little note for me (optional, saved locally in your browser)..."></textarea>
+                <div class="q-response-actions">
+                  <button type="submit" class="btn-romantic btn-sm">Save Note</button>
+                  <button type="button" id="q-change-btn" class="glass-pill action-chip">Change my answer</button>
+                </div>
+              </form>
+              <p id="q-saved-note-display" class="q-saved-note hidden"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. FINAL SURPRISE SCREEN -->
+      <section id="final" class="section final-section">
+        <div class="container container-narrow final-inner reveal">
+          <div class="final-heart-stage" aria-hidden="true">
+            <div class="final-heart-halo"></div>
+            <svg viewBox="0 0 24 24" class="final-heart-svg">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <p class="script-eyebrow">Always &amp; Gently</p>
+          <h2 class="final-quote">Some people make life beautiful just by being in it.</h2>
+          <p class="final-thanks">Thank you for being you. <span class="pulse-emoji">❤️</span></p>
+          <div class="final-actions">
+            <button type="button" id="restart-btn" class="btn-romantic">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+              </svg>
+              <span>Restart Experience</span>
+            </button>
+          </div>
+          <p class="footer-credit">FOREVER WITH YOU · Made with genuine affection</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FLOATING MINI MUSIC PLAYER -->
+    <aside id="mini-player" class="mini-player glass-panel" aria-label="Floating music player">
+      <div class="mini-disc-wrap">
+        <img id="mini-cover" src="assets/images/memory-blossom-night.jpg" alt="" class="mini-cover paused">
+      </div>
+      <div class="mini-track-info">
+        <p id="mini-title" class="mini-title">Midnight Rose Nocturne</p>
+        <p id="mini-artist" class="mini-artist">Forever With You Sessions</p>
+      </div>
+      <div class="mini-controls">
+        <button type="button" id="mini-prev-btn" class="mini-btn" aria-label="Previous track">
+          <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        </button>
+        <button type="button" id="mini-play-btn" class="mini-btn primary" aria-label="Play or pause music">
+          <svg class="icon-svg mini-icon-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg class="icon-svg mini-icon-pause hidden" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button type="button" id="mini-next-btn" class="mini-btn" aria-label="Next track">
+          <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+      </div>
+      <div class="mini-progress-track" aria-hidden="true">
+        <div id="mini-progress-fill" class="mini-progress-fill"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TIMELINE DETAIL MODAL -->
+  <div id="timeline-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel glass-panel">
+      <button type="button" id="modal-close-btn" class="modal-close glass-pill" aria-label="Close memory detail">
+        <svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-image-wrap">
+        <img id="modal-image" src="" alt="">
+        <div class="modal-image-fade"></div>
+      </div>
+      <div class="modal-body">
+        <p id="modal-date" class="modal-date"></p>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-description" class="modal-description"></p>
+        <p id="modal-location" class="modal-location"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN GALLERY LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button type="button" id="lightbox-close" class="lightbox-btn lightbox-close glass-pill" aria-label="Close lightbox">
+      <svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <button type="button" id="lightbox-prev" class="lightbox-btn lightbox-prev glass-pill" aria-label="Previous image">
+      <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" id="lightbox-next" class="lightbox-btn lightbox-next glass-pill" aria-label="Next image">
+      <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption">
+        <p id="lightbox-meta" class="lightbox-meta"></p>
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-desc" class="lightbox-desc"></p>
+        <p id="lightbox-counter" class="lightbox-counter"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- FULLSCREEN CELEBRATION OVERLAY (on YES ❤️) -->
+  <div id="celebration-overlay" class="celebration-overlay hidden" role="dialog" aria-modal="true" aria-label="Celebration message">
+    <div class="celebration-card glass-panel">
+      <div class="celebration-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <p class="script-eyebrow">My Heart Is Smiling</p>
+      <h2 class="celebration-title">You Just Made My Whole World Glow ❤️</h2>
+      <p class="celebration-text">
+        Thank you for saying yes. I promise to treasure every laugh, listen with an open heart,
+        and turn ordinary days into unforgettable memories with you.
+      </p>
+      <button type="button" id="celebration-close-btn" class="btn-romantic">
+        Keep Cherishing This Moment
+      </button>
+    </div>
+  </div>
+
+  <!-- Pure Vanilla ES6 JavaScript Modules (Zero Build Tools, Works in Live Server) -->
+  <script src="js/animations.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
