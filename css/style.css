@@ -2751,3 +2751,31 @@ a {
 .toast.is-leaving {
   animation: toastOut 0.3s ease forwards;
 }
+
+.watermark {
+    position: fixed;
+    bottom: 15px;
+    right: 20px;
+    z-index: 99999;
+
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.watermark a {
+    color: #ff75a8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.watermark a:hover {
+    color: #E1306C;
+}
+
+.watermark i {
+    margin-right: 3px;
+}

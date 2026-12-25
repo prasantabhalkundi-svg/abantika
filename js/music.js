@@ -8,6 +8,22 @@ window.FWYMusic = (() => {
 
   const TRACKS = [
     {
+      title: 'Kadhe Matha Rekhe',
+      artist: 'Durnibar Saha',
+      src: 'assets/music/tomar_kadhe.mpeg',
+      cover: 'assets/images/3.jpeg',
+      mood: 'Love deeep',
+      durationLabel: '0:54',
+    },
+    {
+      title: 'Tomar Sathe Amara Pirit',
+      artist: 'tomar sathe amar pirit hoto',
+      src: 'assets/music/amarpirit.mpeg',
+      cover: 'assets/images/1.jpeg',
+      mood: 'Love deeep',
+      durationLabel: '0:54',
+    },
+    {
       title: 'Midnight Rose Nocturne',
       artist: 'Forever With You Sessions',
       src: 'assets/music/midnight-rose.wav',
@@ -43,18 +59,11 @@ window.FWYMusic = (() => {
       title: 'Shorolotar Protima',
       artist: 'shorolotar protima khslid',
       src: 'assets/music/sprotima.mpeg',
-      cover: 'assets/images/1.jpeg',
+      cover: 'assets/images/2.jpeg',
       mood: 'Love deeep',
       durationLabel: '0:54',
     },
-    {
-      title: 'Tomar Sathe Amara Pirit',
-      artist: 'tomar sathe amar pirit hoto',
-      src: 'assets/music/amarpirit.mpeg',
-      cover: 'assets/images/3.jpeg',
-      mood: 'Love deeep',
-      durationLabel: '0:54',
-    },
+    
   ];
 
   const audio = new Audio();

@@ -7,6 +7,7 @@ window.FWYGallery = (() => {
   'use strict';
 
   const MEMORIES = [
+    
     {
       title: 'Twilight Promenade',
       caption: 'Rain-kissed cobblestones, warm rose-gold reflections, and nowhere else I would rather be.',
@@ -18,7 +19,7 @@ window.FWYGallery = (() => {
     {
       title: 'Blush Roses & Candlelight',
       caption: 'Two glasses, soft laughter, and a night that glowed brighter than the fairy lights.',
-      src: 'assets/images/6.jpeg',
+      src: 'assets/images/2.jpeg',
       category: 'Dates',
       dateLabel: 'Evening Glow',
       aspect: 'square',
@@ -50,7 +51,7 @@ window.FWYGallery = (() => {
     {
       title: 'Lanterns & Cherry Blossoms',
       caption: 'Delicate petals drifting through midnight plum air, just soft enough to feel like a dream.',
-      src: 'assets/images/7.jpeg',
+      src: 'assets/images/6.jpeg',
       category: 'Nights',
       dateLabel: 'Spring Night',
       aspect: 'landscape',

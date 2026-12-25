@@ -216,3 +216,48 @@
     display: none !important;
   }
 }
+.mobile-contact-link {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-contact-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+
+        padding: 8px 13px;
+        border-radius: 30px;
+
+        background: rgba(255, 220, 240, 0.10);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        border: 1px solid rgba(255, 210, 235, 0.35);
+
+        color: #ffe3f1;
+        text-decoration: none;
+
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+
+        box-shadow:
+            0 3px 12px rgba(255, 160, 210, 0.12),
+            inset 0 1px 2px rgba(255, 255, 255, 0.15);
+
+        white-space: nowrap;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-contact-link i {
+        font-size: 13px;
+        color: #ffb5d8;
+    }
+
+    .mobile-contact-link:active {
+        transform: scale(0.95);
+        background: rgba(255, 220, 240, 0.18);
+    }
+}
